@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mini-vllm"
+version = "0.1.0"
+description = "Minimal LLM inference engine built from scratch in Python and PyTorch"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "safetensors",
+    "numpy",
+    "pytest",
+    "fastapi",
+    "uvicorn",
+    "transformers",
+    "huggingface-hub",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mini_vllm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
